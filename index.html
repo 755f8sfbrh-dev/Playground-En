@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Pick &amp; Play · Party Games &amp; Everyday Tools That Decide for You</title>
+<meta name="description" content="22 free party games and 6 private everyday tools: random pickers, order and rank races, team splitters, image and PDF tools. 2 to 300 players, all in your browser." />
+<meta name="keywords" content="random picker, wheel alternative, team generator, order shuffle, tournament bracket, image compressor, pdf merger, qr code generator, character counter" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Pick &amp; Play" />
+<meta property="og:title" content="Pick &amp; Play · Party Games &amp; Everyday Tools That Decide for You" />
+<meta property="og:description" content="22 party games and 6 private tools for 2 to 300 people. Pick a winner, set an order, split teams — no sign-up, no uploads, no install." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Pick &amp; Play · Party Games &amp; Everyday Tools" />
+<meta name="twitter:description" content="22 party games and 6 private tools for 2 to 300 people, all in the browser." />
+<meta name="theme-color" content="#06070d" />
+<script>
+try{
+  var t = localStorage.getItem('pt-theme');
+  if(!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){}
+</script>
+<style>
+  :root{
+    --bg:#06070d; --bg2:#0a0c15; --surface:#0f1220; --surface2:#171b2c; --ink:#f2f4ff;
+    --muted:#9aa2c0; --line:#232842; --accent:#a78bfa; --accent2:#22d3ee;
+    --gold:#fbbf24; --card-hover:#1d2237;
+    --shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f6f5fb; --bg2:#ffffff; --surface:#ffffff; --surface2:#f1effa; --ink:#151430;
+    --muted:#6b6a8c; --line:#e4e1f2; --accent:#7c3aed; --accent2:#0891b2; --gold:#b45309;
+    --card-hover:#f8f6ff; --shadow:0 16px 34px rgba(60,40,120,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 12% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+      radial-gradient(900px 500px at 92% 0%, color-mix(in srgb, var(--accent2) 16%, transparent), transparent 60%),
+      var(--bg);
+    color:var(--ink); font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    min-height:100dvh; line-height:1.5;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+
+  header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:16px;letter-spacing:-.02em}
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent)}
+  .search{margin-left:auto;position:relative;flex:1;max-width:340px}
+  .search input{
+    width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:12px;padding:11px 14px 11px 38px;font-size:13.5px;font-family:inherit;outline:none;
+  }
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .search .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6}
+  .icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;cursor:pointer;display:grid;place-items:center;flex:none}
+  .icon-btn:hover{border-color:var(--accent)}
+
+  .hero{padding:44px 0 22px;text-align:center}
+  .hero h1{font-size:clamp(28px,5.4vw,46px);margin:0 0 10px;letter-spacing:-.035em;font-weight:900}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0 auto;max-width:660px;color:var(--muted);font-size:14.5px;line-height:1.65}
+  .hero .stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .pill{font-size:12px;font-weight:800;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px}
+  .pill b{color:var(--ink)}
+
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;transition:.18s}
+  .tab:hover{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+  .tab.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0620;border-color:transparent;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent)}
+  html[data-theme="light"] .tab.on{color:#fff}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;
+    background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+    transition:transform .18s cubic-bezier(.2,.9,.2,1), border-color .18s, background .18s;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;opacity:0;transition:.25s;pointer-events:none;
+    background:radial-gradient(400px 160px at 80% -20%, color-mix(in srgb,var(--accent) 26%,transparent), transparent 70%);
+  }
+  .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:var(--card-hover)}
+  .card:hover::after{opacity:1}
+  .card .top-row{display:flex;align-items:center;gap:10px}
+  .card .emoji{font-size:27px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+  .card h3{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.015em}
+  .card .desc{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55;min-height:38px}
+  .card .foot{display:flex;align-items:center;gap:6px;margin-top:auto;flex-wrap:wrap}
+  .badge{font-size:10.5px;font-weight:800;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
+  .badge.hot{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,var(--line));background:color-mix(in srgb,var(--gold) 12%,transparent)}
+  .go{margin-left:auto;font-size:11.5px;font-weight:900;color:var(--accent)}
+  .empty-state{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 10px;font-size:14px}
+
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+  footer a{color:var(--accent);font-weight:800}
+  @media (max-width:640px){
+    .hero{padding:28px 0 16px}
+    .grid{grid-template-columns:1fr 1fr;gap:9px}
+    .card{padding:12px;border-radius:15px;gap:7px}
+    .card .emoji{font-size:22px}
+    .card h3{font-size:13px}
+    .card .desc{font-size:11px;min-height:32px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .badge{font-size:9.5px;padding:2px 6px}
+    .search{max-width:none}
+    .logo span.lbl{display:none}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="logo"><span class="dot"></span><span class="lbl">Pick &amp; Play</span></div>
+    <div class="search">
+      <span class="ico">🔍</span>
+      <input id="q" type="search" placeholder="Search games (e.g. pick, team, order)" autocomplete="off" aria-label="Search games and tools" />
+    </div>
+    <button class="icon-btn" id="themeBtn" title="Theme" aria-label="Switch theme">🌗</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>So, what are we <span class="grad">deciding?</span></h1>
+    <p>22 party games and 6 everyday tools that settle &ldquo;who goes first?&rdquo; in three seconds.<br />
+       From 2 to 300 people &mdash; paste a list of names and go. No sign-up, no install, nothing leaves your device.</p>
+    <div class="stats">
+      <span class="pill"><b>22</b> games · <b>6</b> tools</span>
+      <span class="pill"><b>2&ndash;300</b> players</span>
+      <span class="pill"><b>100%</b> in your browser</span>
+      <span class="pill"><b>Free</b> · no install</span>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Categories">
+    <button class="tab on" data-cat="all">All 28</button>
+    <button class="tab" data-cat="pick">🎯 Random Pick</button>
+    <button class="tab" data-cat="order">🔢 Order &amp; Rank</button>
+    <button class="tab" data-cat="team">👥 Team Split</button>
+    <button class="tab" data-cat="tool">🛠️ Tools</button>
+  </nav>
+
+  <main class="grid" id="grid">
+    <a class="card" href="games/01-blackhole.html" data-cat="order" data-search="black hole survival 🕳️ survival stars spiral into a black hole. who is last one standing?">
+      <div class="top-row"><span class="emoji">🕳️</span><h3>Black Hole Survival</h3></div>
+      <p class="desc">Stars spiral into a black hole. Who holds out the longest?</p>
+      <div class="foot"><span class="badge">Survival</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/02-candle-race.html" data-cat="order" data-search="crypto moon race 📈 chart race every player is a ticker on a live chart. first to break the target line ranks first.">
+      <div class="top-row"><span class="emoji">📈</span><h3>Crypto Moon Race</h3></div>
+      <p class="desc">Every player is a ticker on a live chart. First past the target line ranks first.</p>
+      <div class="foot"><span class="badge">Chart race</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/03-sushi-belt.html" data-cat="pick" data-search="sushi belt grab 🍣 grab chopsticks lift one plate off the conveyor.">
+      <div class="top-row"><span class="emoji">🍣</span><h3>Sushi Belt Grab</h3></div>
+      <p class="desc">The chopsticks lift one plate off the conveyor. Whose plate is it?</p>
+      <div class="foot"><span class="badge">Grab</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/04-air-lottery.html" data-cat="pick" data-search="air mixer lottery 🎱 air mixer one bouncing ball gets sucked up the tube.">
+      <div class="top-row"><span class="emoji">🎱</span><h3>Air Mixer Lottery</h3></div>
+      <p class="desc">One bouncing ball is sucked up the tube and the winner pops out.</p>
+      <div class="foot"><span class="badge">Air mixer</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/05-grand-prix.html" data-cat="order" data-search="grand prix race 🏁 track race boosters bananas last-lap sprints. full ranking at the finish line.">
+      <div class="top-row"><span class="emoji">🏁</span><h3>50-Racer Grand Prix</h3></div>
+      <p class="desc">Boosters, bananas and last-lap sprints. The finish line sets the full ranking.</p>
+      <div class="foot"><span class="badge">Track race</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/06-glass-bridge.html" data-cat="order" data-search="glass bridge survival 🪜 survival tempered or plain glass, one step decides your fate.">
+      <div class="top-row"><span class="emoji">🪜</span><h3>Glass Bridge Survival</h3></div>
+      <p class="desc">Tempered or plain glass: one step decides your fate.</p>
+      <div class="foot"><span class="badge">Survival</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/07-meteor-dodge.html" data-cat="order" data-search="meteor dodge survival ☄️ dodge survival players flee falling meteors.">
+      <div class="top-row"><span class="emoji">☄️</span><h3>Meteor Dodge Survival</h3></div>
+      <p class="desc">Players flee falling meteors. Last one standing wins.</p>
+      <div class="foot"><span class="badge">Dodge survival</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/08-elevator-tower.html" data-cat="order" data-search="lucky elevator 🛗 random stops riders get off at random floors. ride to the top.">
+      <div class="top-row"><span class="emoji">🛗</span><h3>Lucky Elevator</h3></div>
+      <p class="desc">Riders get off at random floors. Ride to the top for first place.</p>
+      <div class="foot"><span class="badge">Random stops</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/09-hot-bomb.html" data-cat="pick" data-search="chain time bomb 💣 chain blast a bomb bounces between tiles. when it stops, the neighbours go too.">
+      <div class="top-row"><span class="emoji">💣</span><h3>Chain Time Bomb</h3></div>
+      <p class="desc">A bomb bounces between tiles. When it stops, the neighbours blow up too.</p>
+      <div class="foot"><span class="badge">Chain blast</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/10-escape-pods.html" data-cat="team" data-search="escape pods 🚀 team draw split players evenly into teams and launch.">
+      <div class="top-row"><span class="emoji">🚀</span><h3>Escape Pods</h3></div>
+      <p class="desc">Split players evenly into teams, then launch the pods.</p>
+      <div class="foot"><span class="badge">Team draw</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/11-tournament.html" data-cat="order" data-search="tournament bracket 🏆 bracket automatic brackets, one round at a time or all the way.">
+      <div class="top-row"><span class="emoji">🏆</span><h3>Tournament Bracket</h3></div>
+      <p class="desc">Automatic brackets. Round by round or all the way, and you can tap winners yourself.</p>
+      <div class="foot"><span class="badge">Bracket</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/12-dart-sniper.html" data-cat="pick" data-search="rotating dartboard 🎯 darts the board spins with one slice per player.">
+      <div class="top-row"><span class="emoji">🎯</span><h3>Rotating Dartboard</h3></div>
+      <p class="desc">The board spins with one slice per player. Where the dart sticks wins.</p>
+      <div class="foot"><span class="badge">Darts</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/13-domino-maze.html" data-cat="pick" data-search="domino relay 🧱 dominoes at every fork a domino turns at random.">
+      <div class="top-row"><span class="emoji">🧱</span><h3>Domino Relay</h3></div>
+      <p class="desc">At every fork a domino picks a direction, and the last one sets the finish line.</p>
+      <div class="foot"><span class="badge">Dominoes</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/14-vending-gacha.html" data-cat="pick" data-search="vending machine gacha 🥤 vending pull the lever and a can drops with the winner.">
+      <div class="top-row"><span class="emoji">🥤</span><h3>Vending Machine Gacha</h3></div>
+      <p class="desc">Pull the lever, a can thumps down, and the winner is revealed.</p>
+      <div class="foot"><span class="badge">Vending</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/15-spotlight-order.html" data-cat="pick" data-search="spotlight order 🎤 shuffle cards flip one by one to set the running order.">
+      <div class="top-row"><span class="emoji">🎤</span><h3>Spotlight Order</h3></div>
+      <p class="desc">Cards flip one by one to set the running order. Copy the whole list.</p>
+      <div class="foot"><span class="badge">Shuffle</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/16-musical-chairs.html" data-cat="order" data-search="musical chairs 🪑 musical chairs the music stops and only chair-holders survive.">
+      <div class="top-row"><span class="emoji">🪑</span><h3>Musical Chairs</h3></div>
+      <p class="desc">The music stops and only chair-holders survive. One chair fewer each round.</p>
+      <div class="foot"><span class="badge">Musical chairs</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/17-treasure-chests.html" data-cat="pick" data-search="treasure chest keys 💎 mind game treasure and traps in the same chests.">
+      <div class="top-row"><span class="emoji">💎</span><h3>Treasure Chest Keys</h3></div>
+      <p class="desc">Treasure and traps in the same chests. A pure mind game.</p>
+      <div class="foot"><span class="badge">Mind game</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/18-tug-of-war.html" data-cat="team" data-search="team tug of war ⚔️ team battle teams split automatically, then tap to cheer.">
+      <div class="top-row"><span class="emoji">⚔️</span><h3>Team Tug of War</h3></div>
+      <p class="desc">Teams split automatically, then tap to cheer and drag the rope your way.</p>
+      <div class="foot"><span class="badge">Team battle</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/19-marble-run.html" data-cat="order" data-search="marble run race 🔵 physics race marbles roll through windmills, bumpers and ramps with a broadcast camera.">
+      <div class="top-row"><span class="emoji">🔵</span><h3>Marble Run Race</h3></div>
+      <p class="desc">Marbles roll through windmills, bumpers and ramps &mdash; with a broadcast camera.</p>
+      <div class="foot"><span class="badge">Physics race</span><span class="badge hot">🔥 Popular</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/20-blind-auction.html" data-cat="pick" data-search="blind number battle 🤫 number duel secret numbers, duplicates are out, the highest unique number wins.">
+      <div class="top-row"><span class="emoji">🤫</span><h3>Blind Number Battle</h3></div>
+      <p class="desc">Secret numbers, duplicates are out. The highest (or lowest) unique number wins.</p>
+      <div class="foot"><span class="badge">Number duel</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/21-claw-machine.html" data-cat="pick" data-search="claw machine 🎪 crane move the claw and drop. the capsule slips a little as you grab.">
+      <div class="top-row"><span class="emoji">🎪</span><h3>Claw Machine</h3></div>
+      <p class="desc">Move the claw and DROP. The capsule slips a little as you grab it.</p>
+      <div class="foot"><span class="badge">Crane</span><span class="badge hot">🔥 Popular</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="games/22-santa-chimney.html" data-cat="pick" data-search="santa chimney drop 🎅 seasonal santa slides down the chimneys to reach the tree room.">
+      <div class="top-row"><span class="emoji">🎅</span><h3>Santa Chimney Drop</h3></div>
+      <p class="desc">Santa slides down the chimneys. Reach the tree room to deliver the gift!</p>
+      <div class="foot"><span class="badge">Seasonal</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="tools/jpg-to-pdf.html" data-cat="tool" data-search="image to pdf converter 📄 pdf tool bundle photos in order into one pdf. nothing is uploaded.">
+      <div class="top-row"><span class="emoji">📄</span><h3>Image to PDF Converter</h3></div>
+      <p class="desc">Bundle photos, in order, into one PDF. Nothing is uploaded.</p>
+      <div class="foot"><span class="badge">PDF tool</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="tools/pdf-merge-split.html" data-cat="tool" data-search="pdf merger page extractor 📑 pdf tool merge pdfs, reorder pages, pull the images out.">
+      <div class="top-row"><span class="emoji">📑</span><h3>PDF Merger &amp; Page Extractor</h3></div>
+      <p class="desc">Merge PDFs, reorder or drop pages, and pull the images back out.</p>
+      <div class="foot"><span class="badge">PDF tool</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="tools/image-compress.html" data-cat="tool" data-search="image compressor resizer 🖼️ image tool keep the quality, cut the kb. target size or exact pixels.">
+      <div class="top-row"><span class="emoji">🖼️</span><h3>Image Compressor &amp; Resizer</h3></div>
+      <p class="desc">Keep the quality, cut the KB. Hit a target size or exact pixels.</p>
+      <div class="foot"><span class="badge">Image tool</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="tools/rgb-cmyk-picker.html" data-cat="tool" data-search="rgb to cmyk converter 🎨 colour tool convert colour codes and eyedrop colours from a photo.">
+      <div class="top-row"><span class="emoji">🎨</span><h3>RGB ⇄ CMYK Converter</h3></div>
+      <p class="desc">Convert colour codes and eyedrop exact colours from a photo.</p>
+      <div class="foot"><span class="badge">Colour tool</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="tools/qr-generator.html" data-cat="tool" data-search="qr code generator wi-fi url 📱 qr tool make a qr code for your wi-fi or a link.">
+      <div class="top-row"><span class="emoji">📱</span><h3>Wi-Fi &amp; URL QR Generator</h3></div>
+      <p class="desc">Make a QR code for your Wi-Fi or a link, ready to print.</p>
+      <div class="foot"><span class="badge">QR tool</span><span class="go">Open →</span></div>
+    </a>
+    <a class="card" href="tools/text-counter.html" data-cat="tool" data-search="character word byte counter ✍️ writing tool characters, words, bytes and repeated words as you type.">
+      <div class="top-row"><span class="emoji">✍️</span><h3>Character &amp; Word Counter</h3></div>
+      <p class="desc">Characters, words, bytes and repeated words, counted as you type.</p>
+      <div class="foot"><span class="badge">Writing tool</span><span class="go">Open →</span></div>
+    </a>
+  </main>
+
+  <footer>
+    <span>🎉 Pick &amp; Play &mdash; every game and tool runs in your browser, with no server and no uploads.</span>
+    <span>Categories: <a href="#grid">All 28</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var grid = document.getElementById('grid');
+  var tabs = document.getElementById('tabs');
+  var q = document.getElementById('q');
+  var cat = 'all';
+
+  function render(){
+    var term = q.value.trim().toLowerCase();
+    var shown = 0;
+    Array.prototype.forEach.call(grid.querySelectorAll('.card'), function(el){
+      var okCat = (cat === 'all') || el.dataset.cat === cat;
+      var okTerm = !term || el.dataset.search.indexOf(term) >= 0;
+      var show = okCat && okTerm;
+      el.style.display = show ? 'flex' : 'none';
+      if(show) shown++;
+    });
+    var empty = document.getElementById('emptyState');
+    if(!shown && !empty){
+      empty = document.createElement('div');
+      empty.id = 'emptyState';
+      empty.className = 'empty-state';
+      empty.textContent = 'Nothing matched that search. Try another word.';
+      grid.appendChild(empty);
+    } else if(shown && empty){ empty.remove(); }
+  }
+
+  tabs.addEventListener('click', function(e){
+    var b = e.target.closest('.tab'); if(!b) return;
+    cat = b.dataset.cat;
+    Array.prototype.forEach.call(tabs.children, function(c){ c.classList.toggle('on', c === b); });
+    render();
+  });
+  q.addEventListener('input', render);
+
+  document.getElementById('themeBtn').onclick = function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('pt-theme', next); }catch(e){}
+  };
+  render();
+})();
+</script>
+</body>
+</html>
