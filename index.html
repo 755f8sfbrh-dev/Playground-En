@@ -132,7 +132,7 @@ try{
     <p>Party games and 6 everyday tools that settle &ldquo;who goes first?&rdquo; in three seconds.<br />
        From 2 to 300 people &mdash; paste a list of names and go. No sign-up, no install, nothing leaves your device.</p>
     <div class="stats">
-      <span class="pill" id="cntPill"><b>1</b> games · <b>6</b> tools</span>
+      <span class="pill" id="cntPill"><b>1</b> game · <b>6</b> tools</span>
       <span class="pill"><b>2&ndash;300</b> players</span>
       <span class="pill"><b>100%</b> in your browser</span>
       <span class="pill"><b>Free</b> · no install</span>
@@ -207,7 +207,8 @@ try{
     var tools = grid.querySelectorAll('.card[data-cat="tool"]').length;
     var games = cards.length - tools;
     var pill = document.getElementById('cntPill');
-    if(pill) pill.innerHTML = '<b>' + games + '</b> games &middot; <b>' + tools + '</b> tools';
+    if(pill) pill.innerHTML = '<b>' + games + '</b> ' + (games === 1 ? 'game' : 'games') +
+      ' &middot; <b>' + tools + '</b> ' + (tools === 1 ? 'tool' : 'tools');
     var allTxt = 'All ' + cards.length;
     var allTab = document.getElementById('tabAll');
     if(allTab) allTab.textContent = allTxt;
