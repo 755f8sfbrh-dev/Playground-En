@@ -1,0 +1,5 @@
+# Pick & Play
+User-agent: *
+Allow: /
+
+Sitemap: https://playground-en.davidmin76-cloud.workers.dev/sitemap.xml
