@@ -4,16 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Pick &amp; Play · Party Games &amp; Everyday Tools That Decide for You</title>
-<meta name="description" content="22 free party games and 6 private everyday tools: random pickers, order and rank races, team splitters, image and PDF tools. 2 to 300 players, all in your browser." />
+<meta name="description" content="Free browser games and 6 private everyday tools: random pickers, order and rank races, image, PDF, QR and writing tools. 2 to 300 players, no sign-up, nothing uploaded." />
 <meta name="keywords" content="random picker, wheel alternative, team generator, order shuffle, tournament bracket, image compressor, pdf merger, qr code generator, character counter" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Pick &amp; Play" />
 <meta property="og:title" content="Pick &amp; Play · Party Games &amp; Everyday Tools That Decide for You" />
-<meta property="og:description" content="22 party games and 6 private tools for 2 to 300 people. Pick a winner, set an order, split teams — no sign-up, no uploads, no install." />
+<meta property="og:description" content="Party games and 6 private tools for 2 to 300 people. Pick a winner, set an order, split teams — no sign-up, no uploads, no install." />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Pick &amp; Play · Party Games &amp; Everyday Tools" />
-<meta name="twitter:description" content="22 party games and 6 private tools for 2 to 300 people, all in the browser." />
+<meta name="twitter:description" content="Party games and 6 private tools for 2 to 300 people, all in the browser." />
 <meta name="theme-color" content="#06070d" />
 <script>
 try{
@@ -129,10 +129,10 @@ try{
 <div class="wrap">
   <section class="hero">
     <h1>So, what are we <span class="grad">deciding?</span></h1>
-    <p>22 party games and 6 everyday tools that settle &ldquo;who goes first?&rdquo; in three seconds.<br />
+    <p>Party games and 6 everyday tools that settle &ldquo;who goes first?&rdquo; in three seconds.<br />
        From 2 to 300 people &mdash; paste a list of names and go. No sign-up, no install, nothing leaves your device.</p>
     <div class="stats">
-      <span class="pill"><b>22</b> games · <b>6</b> tools</span>
+      <span class="pill" id="cntPill"><b>1</b> games · <b>6</b> tools</span>
       <span class="pill"><b>2&ndash;300</b> players</span>
       <span class="pill"><b>100%</b> in your browser</span>
       <span class="pill"><b>Free</b> · no install</span>
@@ -140,7 +140,7 @@ try{
   </section>
 
   <nav class="tabs" id="tabs" aria-label="Categories">
-    <button class="tab on" data-cat="all">All 28</button>
+    <button class="tab on" data-cat="all" id="tabAll">All 7</button>
     <button class="tab" data-cat="pick">🎯 Random Pick</button>
     <button class="tab" data-cat="order">🔢 Order &amp; Rank</button>
     <button class="tab" data-cat="team">👥 Team Split</button>
@@ -148,116 +148,13 @@ try{
   </nav>
 
   <main class="grid" id="grid">
-    <a class="card" href="games/01-blackhole.html" data-cat="order" data-search="spinning drum mixer 🎱 lottery numbered balls churn and bounce inside a spinning drum, then fight for one narrow gate. last ball standing wins.">
-      <div class="top-row"><span class="emoji">🎱</span><h3>Spinning Drum Mixer</h3></div>
-      <p class="desc">Numbered balls churn and bounce inside a spinning drum. One narrow gate decides the order.</p>
-      <div class="foot"><span class="badge">Number draw</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/02-candle-race.html" data-cat="order" data-search="crypto moon race 📈 chart race every player is a ticker on a live chart. first to break the target line ranks first.">
-      <div class="top-row"><span class="emoji">📈</span><h3>Crypto Moon Race</h3></div>
-      <p class="desc">Every player is a ticker on a live chart. First past the target line ranks first.</p>
-      <div class="foot"><span class="badge">Chart race</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/03-sushi-belt.html" data-cat="pick" data-search="sushi belt grab 🍣 grab chopsticks lift one plate off the conveyor.">
-      <div class="top-row"><span class="emoji">🍣</span><h3>Sushi Belt Grab</h3></div>
-      <p class="desc">The chopsticks lift one plate off the conveyor. Whose plate is it?</p>
-      <div class="foot"><span class="badge">Grab</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/04-air-lottery.html" data-cat="pick" data-search="air mixer lottery 🎱 air mixer one bouncing ball gets sucked up the tube.">
-      <div class="top-row"><span class="emoji">🎱</span><h3>Air Mixer Lottery</h3></div>
-      <p class="desc">One bouncing ball is sucked up the tube and the winner pops out.</p>
-      <div class="foot"><span class="badge">Air mixer</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/05-grand-prix.html" data-cat="order" data-search="grand prix race 🏁 track race boosters bananas last-lap sprints. full ranking at the finish line.">
-      <div class="top-row"><span class="emoji">🏁</span><h3>50-Racer Grand Prix</h3></div>
-      <p class="desc">Boosters, bananas and last-lap sprints. The finish line sets the full ranking.</p>
-      <div class="foot"><span class="badge">Track race</span><span class="go">Open →</span></div>
-    </a>
+    <!-- GAMES:APPROVED:START — generated by work/publish/publish.py from work/publish/games.json. Do not hand-edit. -->
     <a class="card" href="games/06-glass-bridge.html" data-cat="order" data-search="glass bridge survival 🪜 survival tempered or plain glass, one step decides your fate.">
       <div class="top-row"><span class="emoji">🪜</span><h3>Glass Bridge Survival</h3></div>
       <p class="desc">Tempered or plain glass: one step decides your fate.</p>
       <div class="foot"><span class="badge">Survival</span><span class="go">Open →</span></div>
     </a>
-    <a class="card" href="games/07-meteor-dodge.html" data-cat="order" data-search="meteor dodge survival ☄️ dodge survival players flee falling meteors.">
-      <div class="top-row"><span class="emoji">☄️</span><h3>Meteor Dodge Survival</h3></div>
-      <p class="desc">Players flee falling meteors. Last one standing wins.</p>
-      <div class="foot"><span class="badge">Dodge survival</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/08-elevator-tower.html" data-cat="order" data-search="lucky elevator 🛗 random stops riders get off at random floors. ride to the top.">
-      <div class="top-row"><span class="emoji">🛗</span><h3>Lucky Elevator</h3></div>
-      <p class="desc">Riders get off at random floors. Ride to the top for first place.</p>
-      <div class="foot"><span class="badge">Random stops</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/09-hot-bomb.html" data-cat="pick" data-search="chain time bomb 💣 chain blast a bomb bounces between tiles. when it stops, the neighbours go too.">
-      <div class="top-row"><span class="emoji">💣</span><h3>Chain Time Bomb</h3></div>
-      <p class="desc">A bomb bounces between tiles. When it stops, the neighbours blow up too.</p>
-      <div class="foot"><span class="badge">Chain blast</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/10-escape-pods.html" data-cat="team" data-search="escape pods 🚀 team draw split players evenly into teams and launch.">
-      <div class="top-row"><span class="emoji">🚀</span><h3>Escape Pods</h3></div>
-      <p class="desc">Split players evenly into teams, then launch the pods.</p>
-      <div class="foot"><span class="badge">Team draw</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/11-tournament.html" data-cat="order" data-search="tournament bracket 🏆 bracket automatic brackets, one round at a time or all the way.">
-      <div class="top-row"><span class="emoji">🏆</span><h3>Tournament Bracket</h3></div>
-      <p class="desc">Automatic brackets. Round by round or all the way, and you can tap winners yourself.</p>
-      <div class="foot"><span class="badge">Bracket</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/12-dart-sniper.html" data-cat="pick" data-search="rotating dartboard 🎯 darts the board spins with one slice per player.">
-      <div class="top-row"><span class="emoji">🎯</span><h3>Rotating Dartboard</h3></div>
-      <p class="desc">The board spins with one slice per player. Where the dart sticks wins.</p>
-      <div class="foot"><span class="badge">Darts</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/13-domino-maze.html" data-cat="pick" data-search="domino relay 🧱 dominoes at every fork a domino turns at random.">
-      <div class="top-row"><span class="emoji">🧱</span><h3>Domino Relay</h3></div>
-      <p class="desc">At every fork a domino picks a direction, and the last one sets the finish line.</p>
-      <div class="foot"><span class="badge">Dominoes</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/14-vending-gacha.html" data-cat="pick" data-search="vending machine gacha 🥤 vending pull the lever and a can drops with the winner.">
-      <div class="top-row"><span class="emoji">🥤</span><h3>Vending Machine Gacha</h3></div>
-      <p class="desc">Pull the lever, a can thumps down, and the winner is revealed.</p>
-      <div class="foot"><span class="badge">Vending</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/15-spotlight-order.html" data-cat="pick" data-search="spotlight order 🎤 shuffle cards flip one by one to set the running order.">
-      <div class="top-row"><span class="emoji">🎤</span><h3>Spotlight Order</h3></div>
-      <p class="desc">Cards flip one by one to set the running order. Copy the whole list.</p>
-      <div class="foot"><span class="badge">Shuffle</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/16-musical-chairs.html" data-cat="order" data-search="musical chairs 🪑 musical chairs the music stops and only chair-holders survive.">
-      <div class="top-row"><span class="emoji">🪑</span><h3>Musical Chairs</h3></div>
-      <p class="desc">The music stops and only chair-holders survive. One chair fewer each round.</p>
-      <div class="foot"><span class="badge">Musical chairs</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/17-treasure-chests.html" data-cat="pick" data-search="treasure chest keys 💎 mind game treasure and traps in the same chests.">
-      <div class="top-row"><span class="emoji">💎</span><h3>Treasure Chest Keys</h3></div>
-      <p class="desc">Treasure and traps in the same chests. A pure mind game.</p>
-      <div class="foot"><span class="badge">Mind game</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/18-tug-of-war.html" data-cat="team" data-search="team tug of war ⚔️ team battle teams split automatically, then tap to cheer.">
-      <div class="top-row"><span class="emoji">⚔️</span><h3>Team Tug of War</h3></div>
-      <p class="desc">Teams split automatically, then tap to cheer and drag the rope your way.</p>
-      <div class="foot"><span class="badge">Team battle</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/19-marble-run.html" data-cat="order" data-search="marble run race 🔵 physics race marbles roll through windmills, bumpers and ramps with a broadcast camera.">
-      <div class="top-row"><span class="emoji">🔵</span><h3>Marble Run Race</h3></div>
-      <p class="desc">Marbles roll through windmills, bumpers and ramps &mdash; with a broadcast camera.</p>
-      <div class="foot"><span class="badge">Physics race</span><span class="badge hot">🔥 Popular</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/20-blind-auction.html" data-cat="pick" data-search="blind number battle 🤫 number duel secret numbers, duplicates are out, the highest unique number wins.">
-      <div class="top-row"><span class="emoji">🤫</span><h3>Blind Number Battle</h3></div>
-      <p class="desc">Secret numbers, duplicates are out. The highest (or lowest) unique number wins.</p>
-      <div class="foot"><span class="badge">Number duel</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/21-claw-machine.html" data-cat="pick" data-search="claw machine 🎪 crane move the claw and drop. the capsule slips a little as you grab.">
-      <div class="top-row"><span class="emoji">🎪</span><h3>Claw Machine</h3></div>
-      <p class="desc">Move the claw and DROP. The capsule slips a little as you grab it.</p>
-      <div class="foot"><span class="badge">Crane</span><span class="badge hot">🔥 Popular</span><span class="go">Open →</span></div>
-    </a>
-    <a class="card" href="games/22-santa-chimney.html" data-cat="pick" data-search="santa chimney drop 🎅 seasonal santa slides down the chimneys to reach the tree room.">
-      <div class="top-row"><span class="emoji">🎅</span><h3>Santa Chimney Drop</h3></div>
-      <p class="desc">Santa slides down the chimneys. Reach the tree room to deliver the gift!</p>
-      <div class="foot"><span class="badge">Seasonal</span><span class="go">Open →</span></div>
-    </a>
+    <!-- GAMES:APPROVED:END -->
     <a class="card" href="tools/jpg-to-pdf.html" data-cat="tool" data-search="image to pdf converter 📄 pdf tool bundle photos in order into one pdf. nothing is uploaded.">
       <div class="top-row"><span class="emoji">📄</span><h3>Image to PDF Converter</h3></div>
       <p class="desc">Bundle photos, in order, into one PDF. Nothing is uploaded.</p>
@@ -292,7 +189,7 @@ try{
 
   <footer>
     <span>🎉 Pick &amp; Play &mdash; every game and tool runs in your browser, with no server and no uploads.</span>
-    <span>Categories: <a href="#grid">All 28</a></span>
+    <span>Categories: <a href="#grid" id="footAll">All 7</a></span>
   </footer>
 </div>
 
@@ -303,6 +200,25 @@ try{
   var tabs = document.getElementById('tabs');
   var q = document.getElementById('q');
   var cat = 'all';
+
+  /* counts + category tabs follow whatever cards are actually published */
+  (function(){
+    var cards = grid.querySelectorAll('.card');
+    var tools = grid.querySelectorAll('.card[data-cat="tool"]').length;
+    var games = cards.length - tools;
+    var pill = document.getElementById('cntPill');
+    if(pill) pill.innerHTML = '<b>' + games + '</b> games &middot; <b>' + tools + '</b> tools';
+    var allTxt = 'All ' + cards.length;
+    var allTab = document.getElementById('tabAll');
+    if(allTab) allTab.textContent = allTxt;
+    var footAll = document.getElementById('footAll');
+    if(footAll) footAll.textContent = allTxt;
+    var present = {};
+    Array.prototype.forEach.call(cards, function(el){ present[el.dataset.cat] = 1; });
+    Array.prototype.forEach.call(tabs.children, function(b){
+      if(b.dataset.cat !== 'all' && !present[b.dataset.cat]) b.style.display = 'none';
+    });
+  })();
 
   function render(){
     var term = q.value.trim().toLowerCase();
